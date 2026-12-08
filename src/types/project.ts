@@ -4,10 +4,9 @@ type IterationImage = {
   version: string;
 };
 
-// Un exemple avant / après : ma remarque, citée telle quelle, et ce qu'elle a changé
+// Un choix de design montré en avant / après : le constat, puis la décision
 export type Iteration = {
   title: string;
-  quote: string;
   problem: string;
   change: string;
   before: IterationImage;
@@ -38,7 +37,7 @@ export type Project = {
   }[];
   context: string;
   objectives: string;
-  // Seulement si le code n'est pas de moi : dire clairement qui a fait quoi
+  // Rubrique facultative : ma place dans un projet mené avec d'autres outils ou personnes
   role?: string;
   stack: string;
   skills: string;

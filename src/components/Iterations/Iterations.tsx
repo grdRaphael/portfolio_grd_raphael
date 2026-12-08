@@ -5,11 +5,11 @@ type IterationsProps = {
     iterations: Iteration[]
 }
 
-// Les exemples avant / après d'un projet : ma remarque, le problème, la solution, puis les deux images
+// Les choix de design d'un projet : le constat, la décision, puis les images avant et après
 const Iterations = ({ iterations }: IterationsProps) => {
     return (
         <section className="iterations block" aria-labelledby="iterations-title">
-            <h2 id="iterations-title" className="section_title">Avant / après</h2>
+            <h2 id="iterations-title" className="section_title">Mes choix de design</h2>
 
             {iterations.map((iteration) => {
                 const images = [
@@ -24,13 +24,9 @@ const Iterations = ({ iterations }: IterationsProps) => {
                     <article className="iteration" key={iteration.title}>
                         <div className="iteration_text">
                             <h3 className="iteration_title">{iteration.title}</h3>
-                            <blockquote className="iteration_quote">
-                                {/* \u00a0 : espace insécable, le guillemet ne se retrouve jamais seul en fin de ligne */}
-                                <p>{`«\u00a0${iteration.quote}\u00a0»`}</p>
-                            </blockquote>
-                            <h4 className="iteration_label">Ce qui n'allait pas</h4>
+                            <h4 className="iteration_label">Le constat</h4>
                             <p>{iteration.problem}</p>
-                            <h4 className="iteration_label">Ce qui a changé</h4>
+                            <h4 className="iteration_label">Ma décision</h4>
                             <p>{iteration.change}</p>
                         </div>
 
