@@ -227,7 +227,14 @@
         "improvements": "Faire trier ses vraies photos à mon amie et observer où elle hésite, puis dessiner la carte de la réserve, qui se remplira d'animaux au fil du tri.",
         "links": {
             "github": "https://github.com/grdRaphael/La_Reserve",
-            "note": "Application privée, faite pour une seule personne : pas de démo publique. Les captures utilisent une image et des chiffres de démonstration, pas les photos de mon amie."
+            "note": "Application faite pour une seule personne : pas de démo ici pour l'instant. Les captures montrent une photo sous licence libre et des chiffres de démonstration, pas les photos de mon amie."
+        },
+        "photoCredit": {
+            "title": "Masai Giraffe",
+            "author": "shankar s.",
+            "url": "https://www.flickr.com/photos/77742560@N06/7513569036",
+            "license": "CC BY 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
         },
         "iterations": [
             {
