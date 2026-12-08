@@ -1,6 +1,7 @@
 import { useParams } from "react-router-dom"
 import data from "../../../data/projects.json"
 import type { Project } from "../../types/project"
+import Iterations from "../../components/Iterations/Iterations"
 import Error from "../Error/Error"
 import "./ProjectPage.scss"
 
@@ -23,6 +24,8 @@ const ProjectPage = () => {
     const sections = [
         { title: "Contexte", text: project.context },
         { title: "Objectifs", text: project.objectives },
+        // Rubrique facultative : le tableau vide n'ajoute aucune ligne
+        ...(project.role ? [{ title: "Mon rôle", text: project.role }] : []),
         { title: "Stack technique", text: project.stack },
         { title: "Compétences développées", text: project.skills },
         { title: "Résultats et impact", text: project.results },
@@ -91,6 +94,8 @@ const ProjectPage = () => {
                     </div>
                 ))}
             </section>
+
+            {project.iterations && <Iterations iterations={project.iterations} />}
 
             <section className="project_captures block" aria-labelledby="captures-title">
                 <h2 id="captures-title" className="section_title">Captures d'écran</h2>

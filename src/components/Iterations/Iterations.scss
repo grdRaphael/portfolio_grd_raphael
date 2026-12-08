@@ -1,0 +1,83 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.iterations {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+// Le texte à gauche, les deux images à droite ; l'un sous l'autre sur mobile
+.iteration {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 48px;
+    align-items: center;
+    padding: 40px 0;
+    border-bottom: 1px solid $glass-border;
+
+    &:last-child {
+        border-bottom: none;
+    }
+
+    @include mobile {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 28px 0;
+    }
+}
+
+.iteration_text p {
+    font-size: 17px;
+    color: $text-color--soft;
+}
+
+.iteration_title {
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+.iteration_quote {
+    margin-top: 16px;
+    padding-left: 18px;
+    border-left: 3px solid $text-color;
+
+    p {
+        font-style: italic;
+        color: $text-color;
+    }
+}
+
+.iteration_label {
+    margin: 20px 0 4px;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.iteration_images {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+
+    &--landscape {
+        @include mobile {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    img {
+        width: 100%;
+        height: auto;
+        border-radius: $border-radius--s;
+        border: 1px solid $glass-border;
+    }
+
+    figcaption {
+        margin-top: 10px;
+        text-align: center;
+    }
+}
