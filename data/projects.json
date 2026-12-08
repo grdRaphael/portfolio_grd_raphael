@@ -185,5 +185,141 @@
         "links": {
             "note": "Application native iPhone et Apple Watch : pas de démo en ligne. Le dépôt GitHub est privé pour l'instant."
         }
+    },
+    {
+        "id": "la-reserve",
+        "code": "PERSO",
+        "year": "2026",
+        "title": "La Réserve",
+        "tagline": "Trier 4 700 photos de safari comme on joue aux cartes",
+        "category": "Mobile",
+        "cover": "/projets/la-reserve/cover.webp",
+        "captures": [
+            {
+                "src": "/projets/la-reserve/cartes.webp",
+                "alt": "La main de cartes de La Réserve : la carte Girafe, proposée par l'IA, brille au milieu"
+            },
+            {
+                "src": "/projets/la-reserve/tri.webp",
+                "alt": "L'écran de tri de La Réserve sur iPhone : la photo en haut, les cartes des sujets sous le pouce"
+            }
+        ],
+        "logos": [
+            {
+                "name": "React",
+                "src": "/logos/react.svg"
+            },
+            {
+                "name": "TypeScript",
+                "src": "/logos/typescript.svg"
+            },
+            {
+                "name": "Vite",
+                "src": "/logos/vite.svg"
+            }
+        ],
+        "context": "Projet personnel pour une amie, qui joue le rôle de cliente : elle a rapporté environ 4 700 photos d'un voyage en Afrique du Sud, bien trop pour les trier une par une sans se lasser.",
+        "objectives": "Transformer cette corvée en jeu sur iPhone : une photo, une main de cartes, un geste du pouce. Chaque photo triée rapporte quelque chose, et on peut s'arrêter à tout moment sans rien perdre.",
+        "role": "J'ai tenu le rôle d'un product owner et d'un design engineer : recueillir les besoins, choisir les priorités, décider du design et tester chaque version sur mon iPhone. Le code a été écrit avec Claude Code, sous ma direction : je ne l'ai pas tapé moi-même. Mon apport, c'est l'œil : voir ce qui cloche, dire pourquoi, et recommencer jusqu'à ce que ce soit juste.",
+        "stack": "React, TypeScript et Vite pour l'app, installable sur l'écran d'accueil de l'iPhone ; une API Hono sur Cloudflare Workers, avec une base D1, les photos dans R2 et Workers AI pour reconnaître les animaux.",
+        "skills": "J'ai appris à transformer une impression (« c'est moche », « ça donne mal au cœur ») en demande précise, à tester sur un vrai téléphone plutôt que dans un navigateur, et à revenir en arrière sans regret quand une idée ne marche pas.",
+        "results": "99 commits en dix jours, et une version de test en ligne que j'essaie sur mon iPhone. Le tri fonctionne de bout en bout : cartes, gestes, annulation, corbeille, sauvegarde et suggestions de l'IA.",
+        "improvements": "Faire trier ses vraies photos à mon amie et observer où elle hésite, puis dessiner la carte de la réserve, qui se remplira d'animaux au fil du tri.",
+        "links": {
+            "github": "https://github.com/grdRaphael/La_Reserve",
+            "note": "Application privée, faite pour une seule personne : pas de démo publique. Les captures utilisent une image et des chiffres de démonstration, pas les photos de mon amie."
+        },
+        "iterations": [
+            {
+                "title": "L'animation qui donnait mal au cœur",
+                "quote": "J'aime pas du tout l'effet creuset derrière. […] je crois que l'effet que ça flotte, ça peut me donner, mal à la tête, enfin comme une envie de vomir.",
+                "problem": "J'avais demandé que l'animal ait l'air de sortir de la carte. Résultat : une fenêtre creusée qui alourdissait le dessin, et cinq images qui montaient et descendaient sans arrêt, pile là où l'œil se pose.",
+                "change": "La fenêtre a disparu : l'animal est juste un peu plus grand, détaché par son ombre. J'ai d'abord fait retirer le mouvement, puis je l'ai fait revenir sous forme d'option, avec un interrupteur dans les réglages.",
+                "before": {
+                    "src": "/projets/la-reserve/cartes-avant.webp",
+                    "alt": "Avant : chaque animal sort d'une fenêtre sombre creusée dans sa carte",
+                    "version": "v77"
+                },
+                "after": {
+                    "src": "/projets/la-reserve/cartes-apres.webp",
+                    "alt": "Après : la carte est pleine et l'animal est simplement posé devant, avec une ombre légère",
+                    "version": "v78"
+                },
+                "width": 1120,
+                "height": 840
+            },
+            {
+                "title": "Un mot remplacé par un sceau",
+                "quote": "[…] juste le fait d'écrire photo, c'est un peu moche. Est-ce que éventuellement, ça serait pas mieux de mettre, un logo? Mais par contre, il faut trouver un logo, qui se gaufre bien et cetera.",
+                "problem": "« 12 PHOTOS » ressemblait à une étiquette collée sur la carte. Et comme le mot ne tenait pas sur les cartes de côté, le nombre s'écrivait de deux façons : « 12 photos » au milieu, « ×18 » ailleurs.",
+                "change": "Quatre icônes essayées sur de vraies cartes. Le diaphragme d'objectif l'a emporté : il parle de photo sans un mot et ressemble à un sceau frappé dans la carte. Le nombre s'écrit maintenant partout pareil.",
+                "before": {
+                    "src": "/projets/la-reserve/icone-avant.webp",
+                    "alt": "Avant : « 12 photos » écrit en bas de la carte du milieu, « ×18 » et « ×24 » sur les autres",
+                    "version": "v94"
+                },
+                "after": {
+                    "src": "/projets/la-reserve/icone-apres.webp",
+                    "alt": "Après : une icône de diaphragme en relief suivie du nombre, identique sur toutes les cartes",
+                    "version": "v95"
+                },
+                "width": 1120,
+                "height": 840
+            },
+            {
+                "title": "L'étoile de l'IA, enfin à sa place",
+                "quote": "l'étoile IA sur la carte centrale, je trouve, elle est un peu mal placée. Éventuellement, il faudrait la mettre en haut à droite.",
+                "problem": "L'étoile signale la carte que l'IA propose. Petite et perdue en bas à gauche, entre l'animal et le nombre de photos, elle passait inaperçue et encombrait la carte.",
+                "change": "Elle est à cheval sur le coin en haut à droite, presque deux fois plus grande (30 px au lieu de 17). On la voit d'un coup d'œil, et elle ne cache plus rien.",
+                "before": {
+                    "src": "/projets/la-reserve/etoile-avant.webp",
+                    "alt": "Avant : une petite étoile coincée en bas à gauche de la carte Girafe",
+                    "version": "v95"
+                },
+                "after": {
+                    "src": "/projets/la-reserve/etoile-apres.webp",
+                    "alt": "Après : une grande étoile posée sur le coin en haut à droite de la carte Girafe",
+                    "version": "v96"
+                },
+                "width": 1120,
+                "height": 840
+            },
+            {
+                "title": "On joue en couleur, on range en noir",
+                "quote": "[…] qu'est-ce qui n'allait pas par rapport à l'unité des écrans et qu'est-ce qu'on peut, améliorer?",
+                "problem": "L'app avait trois habillages : un accueil brun, un tri violet, des réglages noirs. Pire, l'accueil affichait l'état du serveur et des exports de données : rien qui donne envie de jouer.",
+                "change": "Une règle simple, proposée par Claude et que j'ai validée : on joue en couleur, on range en noir. L'accueil montre maintenant les cartes, l'avancement et un gros bouton « Jouer ». La technique est partie dans les réglages.",
+                "before": {
+                    "src": "/projets/la-reserve/accueil-avant.webp",
+                    "alt": "Avant : un accueil brun avec l'état de l'API, de la base de données et des liens d'export",
+                    "version": "v96"
+                },
+                "after": {
+                    "src": "/projets/la-reserve/accueil-apres.webp",
+                    "alt": "Après : un accueil violet avec trois cartes en éventail, la progression du tri et un grand bouton vert Jouer",
+                    "version": "v99"
+                },
+                "width": 1179,
+                "height": 2379
+            },
+            {
+                "title": "Des réglages qui « faisaient très IA »",
+                "quote": "[…] je trouve que ce que tu as fait jusqu'à présent, ça fait très IA, très brouillon. Donc si on peut améliorer ça pour avoir une esthétique un peu plus premium, je suis preneur.",
+                "problem": "Les réglages s'ouvraient par un appui long sur la roue, un geste peu intuitif, puis s'empilaient dans des fenêtres aux cadres et aux textes trop nombreux.",
+                "change": "Un bouton rouage mène à une vraie page, refaite d'après la capture d'une app dont j'aimais le style : fond noir, grands groupes arrondis, une ligne par réglage et un bouton retour toujours au même endroit.",
+                "before": {
+                    "src": "/projets/la-reserve/reglages-avant.webp",
+                    "alt": "Avant : une fenêtre Style de roue posée sur l'écran Ma roue, avec de gros cadres et de longs textes",
+                    "version": "v74"
+                },
+                "after": {
+                    "src": "/projets/la-reserve/reglages-apres.webp",
+                    "alt": "Après : une page Réglages noire et épurée, avec une ligne par réglage",
+                    "version": "v99"
+                },
+                "width": 1179,
+                "height": 1470
+            }
+        ]
     }
 ]

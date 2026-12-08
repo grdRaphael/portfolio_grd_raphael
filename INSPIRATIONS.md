@@ -73,6 +73,7 @@ Le texte des licences MIT accompagne les fichiers : `public/logos/LICENSE.txt` (
 | Devicon | [devicon.dev](https://devicon.dev) | MIT | Logos des technologies sur les projets (`public/logos/`, licence dans `public/logos/LICENSE.txt`) |
 | Simple Icons | [simpleicons.org](https://simpleicons.org) | CC0 | Logos officiels en blanc dans Compétences (`public/icons/brands/`) |
 | Phosphor Icons | [phosphoricons.com](https://phosphoricons.com) | MIT | Icônes au trait pour API REST et les savoir-être (`public/icons/`, licence dans `public/icons/LICENSE.txt`) |
+| Fluent Emoji (Microsoft) | [github.com/microsoft/fluentui-emoji](https://github.com/microsoft/fluentui-emoji) | MIT | Animaux en 3D visibles sur les captures de La Réserve |
 
 ---
 
