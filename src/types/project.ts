@@ -1,3 +1,22 @@
+type IterationImage = {
+  src: string;
+  alt: string;
+  version: string;
+};
+
+// Un exemple avant / après : ma remarque, citée telle quelle, et ce qu'elle a changé
+export type Iteration = {
+  title: string;
+  quote: string;
+  problem: string;
+  change: string;
+  before: IterationImage;
+  after: IterationImage;
+  // Les deux images ont la même taille : le navigateur réserve leur place avant de les charger
+  width: number;
+  height: number;
+};
+
 export type Project = {
   id: string;
   // « P05 » pour un projet de la formation, « PERSO » pour un projet personnel
@@ -19,6 +38,8 @@ export type Project = {
   }[];
   context: string;
   objectives: string;
+  // Seulement si le code n'est pas de moi : dire clairement qui a fait quoi
+  role?: string;
   stack: string;
   skills: string;
   results: string;
@@ -29,4 +50,5 @@ export type Project = {
     github?: string;
     note?: string;
   };
+  iterations?: Iteration[];
 };
