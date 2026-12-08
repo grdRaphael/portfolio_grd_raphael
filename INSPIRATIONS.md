@@ -74,6 +74,7 @@ Le texte des licences MIT accompagne les fichiers : `public/logos/LICENSE.txt` (
 | Simple Icons | [simpleicons.org](https://simpleicons.org) | CC0 | Logos officiels en blanc dans Compétences (`public/icons/brands/`) |
 | Phosphor Icons | [phosphoricons.com](https://phosphoricons.com) | MIT | Icônes au trait pour API REST et les savoir-être (`public/icons/`, licence dans `public/icons/LICENSE.txt`) |
 | Fluent Emoji (Microsoft) | [github.com/microsoft/fluentui-emoji](https://github.com/microsoft/fluentui-emoji) | MIT | Animaux en 3D visibles sur les captures de La Réserve |
+| « Masai Giraffe », shankar s. | [flickr.com](https://www.flickr.com/photos/77742560@N06/7513569036) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | Photo visible sur la couverture et la capture de l'écran de tri de La Réserve (recadrée) |
 
 ---
 

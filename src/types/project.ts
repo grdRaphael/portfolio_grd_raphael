@@ -50,5 +50,13 @@ export type Project = {
     github?: string;
     note?: string;
   };
+  // Photo sous licence libre visible sur les captures : citer l'auteur est obligatoire (CC BY)
+  photoCredit?: {
+    title: string;
+    author: string;
+    url: string;
+    license: string;
+    licenseUrl: string;
+  };
   iterations?: Iteration[];
 };

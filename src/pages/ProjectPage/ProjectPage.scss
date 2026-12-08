@@ -157,3 +157,12 @@
         grid-template-columns: 1fr;
     }
 }
+
+.project_photo_credit {
+    font-size: 15px;
+    color: $text-color--soft;
+
+    a {
+        text-decoration: underline;
+    }
+}

@@ -104,6 +104,15 @@ const ProjectPage = () => {
                         <img key={capture.src} src={capture.src} alt={capture.alt} loading="lazy" />
                     ))}
                 </div>
+                {project.photoCredit && (
+                    <p className="project_photo_credit">
+                        Photo de la capture : <a href={project.photoCredit.url} target="_blank" rel="noreferrer">
+                            « {project.photoCredit.title} »<span className="sr_only"> (nouvel onglet)</span>
+                        </a> par {project.photoCredit.author}, recadrée, <a href={project.photoCredit.licenseUrl} target="_blank" rel="noreferrer">
+                            {project.photoCredit.license}<span className="sr_only"> (nouvel onglet)</span>
+                        </a>.
+                    </p>
+                )}
             </section>
         </>
     )
