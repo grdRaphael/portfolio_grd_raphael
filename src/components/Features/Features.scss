@@ -1,0 +1,67 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.features {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+}
+
+.features_grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+
+    @include mobile {
+        grid-template-columns: 1fr;
+    }
+}
+
+.feature {
+    @include glass($border-radius);
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+    padding: 36px 36px 0;
+    overflow: hidden;
+
+    @include mobile {
+        padding: 28px 24px 0;
+    }
+}
+
+.feature_text p {
+    margin-top: 10px;
+    font-size: 17px;
+    color: $text-color--soft;
+}
+
+.feature_title {
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+// Le téléphone dépasse du cadre : on ne montre que la moitié utile de l'écran, en grand
+.feature_screen {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    height: 440px;
+    margin-top: auto;
+    overflow: hidden;
+
+    img {
+        width: min(360px, 100%);
+        height: auto;
+    }
+
+    // Quand l'intérêt est en bas de l'écran, on coupe le haut du téléphone
+    &--bottom {
+        align-items: flex-end;
+        margin-bottom: 36px;
+        // La coupe du haut se fond dans le panneau
+        mask-image: linear-gradient(transparent, #000 18%);
+    }
+}

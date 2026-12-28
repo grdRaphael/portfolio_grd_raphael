@@ -1,6 +1,9 @@
 import { useParams } from "react-router-dom"
 import data from "../../../data/projects.json"
 import type { Project } from "../../types/project"
+import Evolution from "../../components/Evolution/Evolution"
+import Features from "../../components/Features/Features"
+import Stats from "../../components/Stats/Stats"
 import Iterations from "../../components/Iterations/Iterations"
 import Error from "../Error/Error"
 import "./ProjectPage.scss"
@@ -86,6 +89,11 @@ const ProjectPage = () => {
                 </div>
             </section>
 
+            {/* Blocs facultatifs : seules les fiches qui ont ces données les affichent */}
+            {project.stats && <Stats stats={project.stats} />}
+            {project.evolution && <Evolution {...project.evolution} />}
+            {project.features && <Features {...project.features} />}
+
             <section className="project_sections block" aria-label="Description du projet">
                 {sections.map((section) => (
                     <div className="project_section" key={section.title}>
@@ -97,23 +105,32 @@ const ProjectPage = () => {
 
             {project.iterations && <Iterations iterations={project.iterations} />}
 
-            <section className="project_captures block" aria-labelledby="captures-title">
-                <h2 id="captures-title" className="section_title">Captures d'écran</h2>
-                <div className="project_captures_grid">
-                    {project.captures.map((capture) => (
-                        <img key={capture.src} src={capture.src} alt={capture.alt} loading="lazy" />
-                    ))}
-                </div>
-                {project.photoCredit && (
-                    <p className="project_photo_credit">
-                        Photo de la capture : <a href={project.photoCredit.url} target="_blank" rel="noreferrer">
-                            « {project.photoCredit.title} »<span className="sr_only"> (nouvel onglet)</span>
-                        </a> par {project.photoCredit.author}, recadrée, <a href={project.photoCredit.licenseUrl} target="_blank" rel="noreferrer">
-                            {project.photoCredit.license}<span className="sr_only"> (nouvel onglet)</span>
-                        </a>.
-                    </p>
-                )}
-            </section>
+            {project.captures.length > 0 && (
+                <section className="project_captures block" aria-labelledby="captures-title">
+                    <h2 id="captures-title" className="section_title">Captures d'écran</h2>
+                    <div className="project_captures_grid">
+                        {project.captures.map((capture) => (
+                            <img key={capture.src} src={capture.src} alt={capture.alt} loading="lazy" />
+                        ))}
+                    </div>
+                </section>
+            )}
+
+            {project.photoCredits && (
+                <p className="project_photo_credit">
+                    Photos des écrans, recadrées :{" "}
+                    {project.photoCredits.map((credit, index) => (
+                        <span key={credit.url}>
+                            {index > 0 && " ; "}
+                            <a href={credit.url} target="_blank" rel="noreferrer">
+                                « {credit.title} »<span className="sr_only"> (nouvel onglet)</span>
+                            </a> par {credit.author}, <a href={credit.licenseUrl} target="_blank" rel="noreferrer">
+                                {credit.license}<span className="sr_only"> (nouvel onglet)</span>
+                            </a>
+                        </span>
+                    ))}.
+                </p>
+            )}
         </>
     )
 }

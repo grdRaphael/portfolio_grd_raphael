@@ -3,15 +3,15 @@ import './Filters.scss'
 // Repris de Sophie Bluel : le filtre actif est un état du parent (null = « Tous »)
 type FiltersProps = {
     filter: string | null
-    setFilter: (category: string | null) => void
-    categories: string[]
+    setFilter: (value: string | null) => void
+    filters: { label: string; value: string }[]
 }
 
-const Filters = ({ filter, setFilter, categories }: FiltersProps) => {
-    // « Tous » (valeur null) puis une option par catégorie : une seule liste, un seul map
+const Filters = ({ filter, setFilter, filters }: FiltersProps) => {
+    // « Tous » (valeur null) puis une option par filtre : une seule liste, un seul map
     const options = [
         { label: "Tous", value: null },
-        ...categories.map((category) => ({ label: category, value: category })),
+        ...filters,
     ]
 
     return (
