@@ -7,8 +7,11 @@ import "./Projects.scss"
 
 const projects: Project[] = data
 
-// Une catégorie par bouton, Set => collection qui n'accepte pas les doublons
-const categories = [...new Set(projects.map((project) => project.category))]
+// Deux familles de projets. L'ordre d'affichage est celui du JSON : les projets perso d'abord
+const filters = [
+    { label: "Projets perso", value: "perso" },
+    { label: "Formation", value: "formation" },
+]
 
 const Projects = () => {
     const [filter, setFilter] = useState<string | null>(null)
@@ -18,7 +21,7 @@ const Projects = () => {
     // Valeur calculée à chaque affichage à partir du filtre : pas besoin d'un second état
     const visibleProjects = filter === null
         ? projects
-        : projects.filter((project) => project.category === filter)
+        : projects.filter((project) => project.origin === filter)
 
     // Si le filtre cache le projet actif, l'aperçu passe au premier projet visible
     const active = visibleProjects.find((project) => project.id === activeId) ?? visibleProjects[0]
@@ -32,7 +35,7 @@ const Projects = () => {
         <section className="projects block block--wide" id="projets" aria-labelledby="projects-title">
             <div className="projects_header">
                 <h2 id="projects-title" className="section_title section_title--numbered">Projets</h2>
-                <Filters filter={filter} setFilter={setFilter} categories={categories} />
+                <Filters filter={filter} setFilter={setFilter} filters={filters} />
             </div>
 
             <div className="projects_index">

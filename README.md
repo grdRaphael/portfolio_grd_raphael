@@ -7,7 +7,7 @@ Portfolio de développeur web full-stack, réalisé pour le projet 8 de la forma
 ## Ce que présente le site
 
 - **Accueil** en une page à ancres : présentation, pitch, compétences, projets, parcours et contact.
-- **Projets** filtrables par catégorie, avec un aperçu (image puis vidéo) qui suit la souris et le clavier.
+- **Projets** filtrables (perso ou formation), avec un aperçu (image puis vidéo) qui suit la souris et le clavier.
 - **Une fiche par projet** (`/projet/:id`) : contexte, objectifs, stack, compétences, résultats, perspectives, captures et liens.
 - **Un formulaire de contact** validé et accessible, envoyé avec Formspree.
 - **Une page 404** pour toute adresse inconnue.

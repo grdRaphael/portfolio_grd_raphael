@@ -1,0 +1,114 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.evolution {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+}
+
+.evolution_header p {
+    max-width: 60ch;
+    margin-top: 20px;
+    font-size: 20px;
+    color: $text-color--soft;
+}
+
+.evolution_stages {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    list-style: none;
+}
+
+// Un grand panneau par version, aux couleurs que l'app avait à ce moment-là
+.stage {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 40px;
+    align-items: center;
+    padding: 56px;
+    border: 1px solid $glass-border;
+    border-radius: $border-radius--l;
+    overflow: hidden;
+
+    // Fonds opaques et sombres : le texte blanc y dépasse 4,5:1
+    &--prototype {
+        background: linear-gradient(135deg, #15100c, #3a2712);
+    }
+
+    &--jeu {
+        background: linear-gradient(135deg, #2a1459, #5c3199);
+    }
+
+    &--carnet {
+        background: radial-gradient(circle at 72% 50%, #a8502a, #1d3b32 58%, #132a22);
+    }
+
+    // Le panneau du milieu est inversé, pour rythmer la lecture
+    @media (min-width: 769px) {
+        &:nth-child(even) {
+            grid-template-columns: 1.25fr 1fr;
+
+            .stage_text {
+                order: 2;
+            }
+        }
+    }
+
+    @include mobile {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        padding: 32px 24px;
+        border-radius: $border-radius;
+    }
+}
+
+.stage_text {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    font-size: 17px;
+}
+
+.stage_title {
+    font-size: clamp(28px, 3.2vw, 42px);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+}
+
+.stage_lesson {
+    margin-top: 8px;
+    padding-top: 16px;
+    border-top: 1px solid $glass-border;
+}
+
+// Trois téléphones en éventail : celui du milieu devant, plus grand
+.stage_screens {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    img {
+        width: 36%;
+        height: auto;
+        filter: drop-shadow(0 20px 24px rgba(0, 0, 0, 0.45));
+
+        &:nth-child(1) {
+            transform: rotate(-6deg);
+            margin-right: -5%;
+        }
+
+        &:nth-child(2) {
+            position: relative;
+            z-index: 1;
+            width: 41%;
+        }
+
+        &:nth-child(3) {
+            transform: rotate(6deg);
+            margin-left: -5%;
+        }
+    }
+}
