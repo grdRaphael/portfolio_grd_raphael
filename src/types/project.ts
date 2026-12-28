@@ -16,8 +16,43 @@ export type Iteration = {
   height: number;
 };
 
+// Un chiffre clé : « 4 700 », puis ce qu'il mesure
+export type Stat = {
+  value: string;
+  label: string;
+};
+
+type Screen = {
+  src: string;
+  alt: string;
+};
+
+// Une grande version du projet, avec trois écrans et ce qu'elle m'a appris
+export type Stage = {
+  label: string;
+  period: string;
+  // Les couleurs du panneau (voir Evolution.scss)
+  theme: string;
+  title: string;
+  text: string;
+  lesson: {
+    title: string;
+    text: string;
+  };
+  screens: Screen[];
+};
+
+// Un point fort montré en gros plan ; « bottom » cadre le bas de l'écran
+export type Feature = Screen & {
+  title: string;
+  text: string;
+  focus?: string;
+};
+
 export type Project = {
   id: string;
+  // « perso » ou « formation » : c'est ce que trient les filtres de l'accueil
+  origin: string;
   // « P05 » pour un projet de la formation, « PERSO » pour un projet personnel
   code: string;
   year: string;
@@ -26,7 +61,8 @@ export type Project = {
   category: string;
   cover: string;
   video?: string;
-  // Une grande capture puis une capture verticale (ordinateur + mobile, ou montre + iPhone)
+  // Une grande capture puis une capture verticale (ordinateur + mobile, ou montre + iPhone).
+  // Vide quand la fiche montre déjà ses écrans plus haut
   captures: {
     src: string;
     alt: string;
@@ -49,13 +85,24 @@ export type Project = {
     github?: string;
     note?: string;
   };
-  // Photo sous licence libre visible sur les captures : citer l'auteur est obligatoire (CC BY)
-  photoCredit?: {
+  // Présentation détaillée, facultative : chiffres clés, versions successives, points forts
+  stats?: Stat[];
+  evolution?: {
+    title: string;
+    intro: string;
+    stages: Stage[];
+  };
+  features?: {
+    title: string;
+    features: Feature[];
+  };
+  // Photos sous licence libre visibles sur les captures : citer l'auteur est obligatoire (CC BY)
+  photoCredits?: {
     title: string;
     author: string;
     url: string;
     license: string;
     licenseUrl: string;
-  };
+  }[];
   iterations?: Iteration[];
 };
